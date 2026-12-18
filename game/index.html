@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOONPETAL DUEL - a garden spirit card game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="garden-sky" aria-hidden="true">
+    <span class="big-moon"></span>
+    <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+    <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
+    <span class="hill hill-left"></span><span class="hill hill-right"></span>
+    <span class="firefly f1"></span><span class="firefly f2"></span><span class="firefly f3"></span>
+  </div>
+
+  <header id="top-bar">
+    <div class="game-title"><span class="title-moon"></span>MOONPETAL DUEL</div>
+    <div class="top-stats">
+      <span id="turn-label">Turn 1</span>
+      <span id="score-label">Score 0</span>
+      <span class="wheel-note">Sun &gt; Rain &gt; Leaf &gt; Moon &gt; Sun (+1)</span>
+      <button type="button" id="sound-button">SOUND ON</button>
+    </div>
+  </header>
+
+  <section id="rival-row">
+    <button type="button" id="rival-hero" class="hero-panel rival" title="Strike Vesper"></button>
+    <div id="intent-banner">Intent: Vesper is watching your petals.</div>
+    <div id="rival-hand"></div>
+  </section>
+
+  <section id="rival-board" class="board-row" aria-label="Rival spirits"></section>
+
+  <div id="middle-band">
+    <div id="chain-meter"></div>
+    <div id="message-bar">Welcome to the moonlit garden.</div>
+  </div>
+
+  <section id="player-board" class="board-row" aria-label="Your spirits"></section>
+
+  <section id="player-row">
+    <button type="button" id="player-hero" class="hero-panel player"></button>
+    <div class="howto-mini">Click a card, then a lane or target. Spirits: click one, then its prey.
+      Keys 1-7 select, Enter plays, A strikes Vesper, Space ends turn, R restarts.</div>
+    <button type="button" id="end-turn">END TURN (Space)</button>
+  </section>
+
+  <section id="hand" aria-label="Your hand"></section>
+
+  <div id="title-screen" class="overlay">
+    <div class="overlay-panel title-panel">
+      <div class="title-moon big"></div>
+      <h1>MOONPETAL<br>DUEL</h1>
+      <p class="tagline">A garden spirit card duel against Vesper, the Moon Keeper.</p>
+      <div class="rules-grid">
+        <div><b>20 life each.</b> Petals refill and grow every turn. New spirits wait one turn, then strike.</div>
+        <div><b>Chain one element.</b> Two sun cards in a row: +1/+1. Three: +2/+2 and draw.</div>
+        <div><b>Lanes block.</b> A spirit must face the rival in its lane before reaching the hero. Vesper telegraphs her intent - block, heal, or race her.</div>
+        <div><b>Element wheel.</b> Sun &gt; Rain &gt; Leaf &gt; Moon &gt; Sun deals +1 damage.</div>
+      </div>
+      <button type="button" id="start-button">START THE DUEL</button>
+      <p class="controls-line">Mouse: click card, then lane or target - Keyboard: 1-7, Enter, A, Space, R</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="overlay-panel end-panel">
+      <h1 id="end-title">VICTORY</h1>
+      <div id="end-stars"></div>
+      <p id="end-grade" class="tagline"></p>
+      <div id="end-stats"></div>
+      <button type="button" id="again-button">PLAY AGAIN (R)</button>
+      <p class="controls-line">Chain deeper, waste fewer petals, keep more life for three stars.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
